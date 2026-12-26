@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b22">
+<title>Download Android App • Ration Store</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=10">
+<style>
+.dl-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#102b22 0%,#16764a 100%);color:#fff;border-radius:18px;padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.dl-hero img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 28px #0004;flex-shrink:0}
+.dl-hero h2{margin:0 0 6px;font-size:26px}
+.dl-hero p{margin:0;color:#d6eee2;max-width:600px}
+.dl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;font-size:14px;border:1px solid transparent;cursor:pointer}
+.dl-btn.white{background:#fff;color:#102b22}
+.dl-btn.outline{background:#ffffff1c;color:#fff;border-color:#ffffff4d}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step-list{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:#34463c}
+.code-box{background:#102b22;color:#d9f7e8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:12px 14px;border-radius:10px;overflow:auto;margin-top:10px}
+.note-box{background:#fff8e8;border:1px solid #f0d79d;color:#6c4b09;padding:12px 14px;border-radius:10px;font-size:13px;margin-top:14px}
+.note-box.ok{background:#eaf7ef;border-color:#a9d8bb;color:#14532d}
+.note-box.err{background:#fdecec;border-color:#f1b5b5;color:#7f1d1d}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">▦</div>
+    <div><h1>Ration Store</h1><p>Android Mobile App &amp; Downloads</p></div>
+  </div>
+  <div class="top-right">
+    <a class="ghost" href="/" style="text-decoration:none">← Back to App</a>
+  </div>
+</header>
+<main>
+  <section class="dl-hero">
+    <img src="icons/icon-192.png" alt="Ration Store App Icon">
+    <div style="flex:1;min-width:240px">
+      <h2>Ration Store Android App</h2>
+      <p>Manage all 5 ration stores (Dhasambail, Kothalam, Murukalnatham, Gundankadu, Chinnavartampatti) with Stock IN, Stock OUT, Opening/Closing Balance, Monthly Rollover, and SQLite sync.</p>
+      <div class="dl-actions">
+        <a class="dl-btn white" id="apkBtn" href="/downloads/ration-store.apk" download>⬇ Download APK &amp; Install on Android</a>
+        <button class="dl-btn outline" type="button" id="installPwaBtn">Install as Web App</button>
+        <a class="dl-btn outline" href="/downloads/ration-store-android-project.zip" download>Android Studio Project (.zip)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dl-grid">
+    <div class="panel">
+      <div class="panel-head"><h3>Option 1: Install the APK (Recommended)</h3><span class="pill type-in">Works Offline</span></div>
+      <p class="muted" style="margin:0">Download the ready-made Android app file (<code>ration-store.apk</code>) and install it directly on the phone. No Android Studio or internet connection on the phone is needed after copying the file.</p>
+      <ol class="step-list">
+        <li>Tap <b>Download APK &amp; Install on Android</b> above (on the phone), or open <code>download.html</code> in Chrome on the phone using the Wi-Fi address shown by <code>python3 server.py</code>.</li>
+        <li>Open the phone's <b>Downloads</b> and tap <b>ration-store.apk</b>.</li>
+        <li>If Android asks, allow <b>Install unknown apps</b> for Chrome / Files, then tap <b>Install</b>.</li>
+        <li>If Play Protect shows a warning, tap <b>More details → Install anyway</b> (the app is self-signed, not from the Play Store).</li>
+        <li>Open <b>Ration Store</b> from the home screen. It works fully offline; use <b>⋮ → Server URL</b> to connect to <code>http://&lt;computer-ip&gt;:8000</code> for SQLite sync.</li>
+      </ol>
+      <div class="note-box ok" id="apkNote">APK file: <b>ration-store.apk</b> (~55 KB, Android 7.0+). If you downloaded a <code>.zip</code> file earlier, that is only the source project — it is not installable on a phone. Download the APK above instead.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Option 2: Install Without APK (Web App)</h3><span class="pill warn">Chrome</span></div>
+      <p class="muted" style="margin:0">Add Ration Store to the home screen straight from Chrome. No file download needed.</p>
+      <ol class="step-list">
+        <li>Open the app in <b>Chrome</b> on the phone (same Wi-Fi): <code>http://&lt;computer-ip&gt;:8000/download.html</code>.</li>
+        <li>Tap the <b>Install as Web App</b> button above, or open Chrome menu <b>⋮</b>.</li>
+        <li>Tap <b>Install app</b> (if shown) or <b>Add to Home screen</b>.</li>
+        <li>The <b>Ration Store</b> icon appears on the home screen.</li>
+      </ol>
+      <div class="note-box" id="pwaStatus">Checking install support…</div>
+      <div class="note-box">Chrome only shows the one-tap <b>Install app</b> prompt on <b>HTTPS</b> or <b>localhost</b>. When this page is opened over a plain Wi-Fi address like <code>http://192.168.x.x:8000</code>, Chrome does not offer one-tap install and offline caching is disabled — use <b>⋮ → Add to Home screen</b> for a shortcut, or use the APK above for the full offline app.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Direct Download Links</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>File</th><th>Description</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr><td><b>ration-store.apk</b></td><td>Installable Android app (offline bundle of all 5 stores, signed)</td><td><a href="/downloads/ration-store.apk" download>Download APK</a></td></tr>
+          <tr><td><b>ration-store-android-project.zip</b></td><td>Android Studio WebView + Gradle source project (Java)</td><td><a href="/downloads/ration-store-android-project.zip" download>Download ZIP</a></td></tr>
+          <tr><td><b>ration-shops-backup.json</b></td><td>Live SQLite database backup (all 5 stores, items, transactions, history)</td><td><a href="/api/backup" download>Download JSON</a></td></tr>
+          <tr><td><b>icon-512.png</b></td><td>App launcher icon (512×512 PNG)</td><td><a href="/icons/icon-512.png" download>Download Icon</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>Ration Store Stock Management System <span>• Android App &amp; Downloads</span></footer>
+<script>
+const btn = document.getElementById('installPwaBtn');
+const status = document.getElementById('pwaStatus');
+const secure = window.isSecureContext;
+let deferredPrompt = null;
+
+function setStatus(kind, text) {
+  status.className = 'note-box' + (kind ? ' ' + kind : '');
+  status.textContent = text;
+}
+
+if ('serviceWorker' in navigator && secure) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setStatus('ok', 'Ready to install! Tap "Install as Web App" above.');
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  setStatus('ok', 'App installed! Check your home screen.');
+});
+
+if (!secure) {
+  setStatus('', 'Plain HTTP address detected (' + location.host + '). Chrome blocks one-tap install and offline mode on non-HTTPS Wi-Fi addresses. Use the APK above, or Chrome menu ⋮ → "Add to Home screen" to create a shortcut.');
+} else if (window.matchMedia('(display-mode: standalone)').matches) {
+  setStatus('ok', 'Ration Store is already installed and running as an app.');
+} else if (!('serviceWorker' in navigator)) {
+  setStatus('err', 'This browser does not support web-app installation. Please download the APK above.');
+}
+
+btn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    setStatus(outcome === 'accepted' ? 'ok' : '', outcome === 'accepted' ? 'App installed! Check your home screen.' : 'Install cancelled. You can install anytime from Chrome menu ⋮ → Install app.');
+    deferredPrompt = null;
+    return;
+  }
+  if (!secure) {
+    setStatus('', 'One-tap install is not available over plain http://' + location.host + '. Recommended: tap "Download APK & Install on Android" above. Or use Chrome menu ⋮ → "Add to Home screen" for a browser shortcut.');
+    return;
+  }
+  if (location.protocol === 'file:') {
+    setStatus('', 'Open this page from the server (python3 server.py) to install the web app.');
+    return;
+  }
+  setStatus('', 'Chrome has not offered the install prompt yet. Open Chrome menu ⋮ and tap "Install app" or "Add to Home screen".');
+});
+
+if (!('serviceWorker' in navigator) || !secure) {
+  btn.title = 'One-tap install requires HTTPS or localhost. Use the APK or Chrome menu → Add to Home screen.';
+}
+</script>
+</body>
+</html>

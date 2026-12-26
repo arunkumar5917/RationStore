@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Ration Store</string>
+    <string name="menu_server">Server URL</string>
+    <string name="menu_offline">Offline Mode</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_print">Print / PDF</string>
+</resources>
